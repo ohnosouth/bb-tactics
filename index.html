@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>籃球戰術板</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f26a1b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="戰術板">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="./icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="alternate icon" href="./icons/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <script type="module" crossorigin src="./assets/index-CjHUatml.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-5EUIKYmc.css">
+</head>
+<body>
+<header>
+ <h1 data-t="title">籃球<b>戰術板</b></h1>
+ <button id="acct" type="button" class="chip" hidden><span id="teamName"></span><span id="meName" class="mute"></span></button>
+ <div class="seg" role="group" aria-label="語言 / 言語">
+  <button id="lzh" type="button">中文</button><button id="lja" type="button">日本語</button>
+ </div>
+</header>
+<div id="banner" role="status" hidden></div>
+<main>
+ <section>
+  <div id="stage"><svg id="court" aria-label="球場"></svg><div id="stepTag"></div></div>
+ </section>
+ <aside id="side">
+  <div class="card">
+   <div id="tools">
+    <button id="t-move" type="button"><svg viewBox="0 0 40 16"><path d="M20 2v12M14 8h12"/><path d="M20 2l-2.5 3h5zM20 14l-2.5-3h5z" fill="currentColor"/></svg><span data-t="move">移動</span></button>
+    <button id="t-run" type="button"><svg viewBox="0 0 40 16"><path d="M3 8h30"/><path d="M38 8l-7-4v8z" fill="currentColor"/></svg><span data-t="run">跑位</span></button>
+    <button id="t-drib" type="button"><svg viewBox="0 0 40 16"><path d="M3 8l3-4 3 8 3-8 3 8 3-8 3 8 3-4h7"/><path d="M38 8l-7-4v8z" fill="currentColor"/></svg><span data-t="drib">運球</span></button>
+    <button id="t-pass" type="button"><svg viewBox="0 0 40 16"><path d="M3 8h30" stroke-dasharray="4 3"/><path d="M38 8l-7-4v8z" fill="currentColor"/></svg><span data-t="pass">傳球</span></button>
+    <button id="t-scr" type="button"><svg viewBox="0 0 40 16"><path d="M3 8h32M35 2v12"/></svg><span data-t="scr">掩護</span></button>
+    <button id="t-erase" type="button"><svg viewBox="0 0 40 16"><path d="M8 13h24M13 12l9-9 6 6-5 4"/></svg><span data-t="erase">擦除</span></button>
+   </div>
+   <div class="row" style="margin-top:8px">
+    <button id="undo" type="button" data-t="undo">復原</button>
+    <button id="redo" type="button" data-t="redo">重做</button>
+    <button id="clr" type="button" data-t="clearLines">清除線條</button>
+    <button id="rst" type="button" data-t="reset">重設位置</button>
+   </div>
+  </div>
+  <div class="card">
+   <h2 data-t="steps">步驟</h2>
+   <p id="pdesc"></p>
+   <div id="steps"></div>
+   <div class="row" style="margin-top:8px">
+    <button id="play" type="button" class="pri" data-t="play">播放</button>
+    <button id="add" type="button" data-t="addStep">下一步</button>
+    <button id="delStep" type="button" data-t="delStep">刪除此步</button>
+   </div>
+   <p class="small" data-t="hint"></p>
+  </div>
+  <div class="card">
+   <h2 data-t="savePanel">儲存到球隊</h2>
+   <div class="grid">
+    <input id="pname" type="text" autocomplete="off" maxlength="80">
+    <select id="pcat" aria-label="分類"></select>
+    <textarea id="pnote" rows="2" maxlength="1000"></textarea>
+   </div>
+   <div class="row" style="margin-top:8px">
+    <button id="save" type="button" class="pri" data-t="save">儲存</button>
+    <button id="saveCopy" type="button" data-t="saveCopy">另存一份</button>
+    <button id="newp" type="button" data-t="newPlay">新戰術</button>
+   </div>
+   <div id="msg" role="status"></div>
+   <div class="row" style="margin-top:4px">
+    <button id="shareBtn" type="button" data-t="share">分享代碼</button>
+    <button id="importBtn" type="button" data-t="importCode">匯入代碼</button>
+   </div>
+  </div>
+  <div class="card">
+   <h2 data-t="teamPlays">球隊戰術</h2>
+   <input id="q" type="search" autocomplete="off">
+   <div id="cats" class="chips"></div>
+   <ul id="list"></ul>
+  </div>
+  <div class="card">
+   <h2 data-t="court">球場</h2>
+   <div class="row">
+    <div class="seg"><button id="s-half" type="button" data-t="half">半場</button><button id="s-full" type="button" data-t="full">全場</button></div>
+    <div class="seg"><button id="r-mini" type="button" data-t="mini">小籃球</button><button id="r-fiba" type="button" data-t="fiba">一般 FIBA</button></div>
+    <label class="chk"><input id="defOn" type="checkbox" checked><span data-t="defense">顯示防守</span></label>
+   </div>
+   <p class="small" data-t="note"></p>
+  </div>
+  <div class="card">
+   <h2 data-t="samples">戰術範例</h2>
+   <ul id="samples"></ul>
+   <p class="small" data-t="installHint"></p>
+  </div>
+ </aside>
+</main>
+
+<dialog id="welcome">
+ <form method="dialog" id="joinForm">
+  <h2 class="big" data-t="welcome"></h2>
+  <p data-t="welcomeSub"></p>
+  <p id="demoInfo" class="small" hidden></p>
+  <label><span data-t="displayName"></span><input id="jName" type="text" required maxlength="30" autocomplete="name"></label>
+  <label><span data-t="inviteCode"></span><input id="jCode" type="text" required autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
+  <div id="jErr" class="err" role="alert"></div>
+  <div class="row"><button id="jGo" type="submit" class="pri" data-t="join"></button><div class="seg"><button type="button" class="lzh">中文</button><button type="button" class="lja">日本語</button></div></div>
+  <details><summary data-t="haveLogin"></summary>
+   <p class="small" data-t="haveLoginHint"></p>
+   <div class="row"><input id="jTok" type="text" autocomplete="off" spellcheck="false"><button id="jTokGo" type="button" data-t="signIn"></button></div>
+  </details>
+ </form>
+</dialog>
+
+<dialog id="acctDlg">
+ <div class="dlg">
+  <div class="row between"><h2 class="big" id="aTeam"></h2><button type="button" class="x" data-close data-t="close"></button></div>
+  <label><span data-t="displayName"></span><span class="row"><input id="aName" type="text" maxlength="30"><button id="aRename" type="button" data-t="save"></button></span></label>
+  <h3 data-t="otherDevice"></h3>
+  <p class="small" data-t="otherDeviceHint"></p>
+  <div class="row"><input id="aTok" type="text" readonly><button id="aTokCopy" type="button" data-t="copy"></button></div>
+  <div id="ownerBox" hidden>
+   <h3 data-t="invite"></h3>
+   <p class="small" data-t="inviteHint"></p>
+   <div class="row"><input id="aInvite" type="text" readonly><button id="aInvCopy" type="button" data-t="copy"></button></div>
+   <div class="row" style="margin-top:6px"><button id="aRotate" type="button" data-t="newCode"></button></div>
+   <label><span data-t="teamName"></span><span class="row"><input id="aTeamName" type="text" maxlength="40"><button id="aTeamSave" type="button" data-t="save"></button></span></label>
+  </div>
+  <h3 data-t="members"></h3>
+  <ul id="aMembers"></ul>
+  <div id="aMsg" role="status"></div>
+  <div class="row" style="margin-top:10px"><button id="aOut" type="button" data-t="signOut"></button></div>
+ </div>
+</dialog>
+
+<dialog id="shareDlg">
+ <div class="dlg">
+  <div class="row between"><h2 class="big" id="shTitle"></h2><button type="button" class="x" data-close data-t="close"></button></div>
+  <p class="small" id="shHint"></p>
+  <textarea id="shText" rows="5" spellcheck="false"></textarea>
+  <div id="shErr" class="err" role="alert"></div>
+  <div class="row"><button id="shCopy" type="button" class="pri" data-t="copy"></button><button id="shImport" type="button" class="pri" data-t="doImport"></button></div>
+ </div>
+</dialog>
+<script src="./config.js"></script>
+</body>
+</html>
