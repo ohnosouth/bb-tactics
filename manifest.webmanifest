@@ -1,14 +1,14 @@
 {
-  "name": "籃球戰術板 / バスケ作戦ボード",
-  "short_name": "戰術板",
-  "description": "小籃球教練用的戰術板：畫跑位、存檔、全隊共享。ミニバスのコーチ用作戦ボード。",
+  "name": "バスケ作戦ボード",
+  "short_name": "作戦ボード",
+  "description": "ミニバスのコーチ用作戦ボード：動きを描いて保存、チームで共有。",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#f3f2ef",
   "theme_color": "#f26a1b",
-  "lang": "zh-Hant",
+  "lang": "ja",
   "icons": [
     {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
     {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
